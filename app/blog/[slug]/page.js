@@ -92,9 +92,6 @@ export default async function BlogPostPage({ params }) {
           </p>
         ) : null}
         <h1 className={styles.title}>{post.metadata.title}</h1>
-        {post.metadata.description ? (
-          <p className={styles.description}>{post.metadata.description}</p>
-        ) : null}
         {post.metadata.tags.length > 0 ? (
           <ul className={styles.tagList} aria-label="Post tags">
             {post.metadata.tags.map((tag) => (
