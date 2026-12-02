@@ -1,0 +1,49 @@
+---
+title: Teaching a Small Model to Learn From Its Own Answers
+publishedAt: 2026-12-02
+tags:
+  - cogarch
+  - research
+  - language models
+  - memory
+---
+
+Every time I ask a language model to do something, it takes the simplest, most logical approach. It never tries a path that might fail.
+
+I don't think that's a good thing. Some of the best answers come from going the wrong way first.
+
+I wanted to see if a small model could learn to do that.
+
+It gets worse when a model learns from itself. The usual way to improve a model with only right-or-wrong feedback is to train it on its own correct answers, again and again. After a few rounds, its answers start to look alike, it solves a narrower range of problems, and the gains flatten out. It gets even safer.
+
+So I built CogArch. One model, Qwen2.5-1.5B-Instruct, plays four specialists: logical, creative, skeptical and empathetic. Each has its own LoRA adapter, so each can drift its own way. All four answer every problem. A coordinator picks one of their answers, or sends them back to try again. If the answer is wrong, the team gets up to three attempts.
+
+After every 100 practice problems, the team retrains on how it did, learning from its wrong answers as well as its right ones. There is also a memory. When a new problem looks like an old one, up to three past problems are pasted into the prompt.
+
+To see which parts mattered, I took them out one at a time and tested each version on eight benchmarks, from code and math to social reasoning. I compared it with simpler ways of combining answers, like taking a majority vote.
+
+Trying different paths helped. Before any training, at least one of the four specialists had the right answer on 84% of practice problems. A single specialist got 62%. The answer the obvious approach missed was often sitting right there.
+
+And the range didn't shrink. Without memory, the set of problems the team could solve stayed as wide as when it started, and the trained team improved on all eight benchmarks. It had the highest average of anything I tested: 64.1%, against 62.5% for the next best, mostly from code.
+
+Picking mattered as much as trying. Majority voting throws away the odd answer out, which is exactly the one I was hoping for. The coordinator, trained only on whether its picks were right, beat voting by 3.7 points.
+
+The personalities did less than I thought. Telling the model to be creative or skeptical didn't make its answers much more different, and it made most specialists slightly less accurate. The variety came from the separate attempts. The names I gave them added almost nothing.
+
+Retrying helped a little. It fixed about one wrong first answer in seven.
+
+I expected memory to help the most. With memory, scores went down on every benchmark.
+
+Averages couldn't tell me why, so I compared the same questions across runs. Where nothing was recalled, runs with and without memory scored the same. Where something was recalled, the runs with memory dropped by 8 to 22 points.
+
+Then I read seventy of the replies by hand. Nine of them answered a different question from the one asked. All nine came from runs with memory, and every one had answered the past problem it was reminded of.
+
+In one, the question was about Bailey's family, who had been in a car accident while Bailey was at a friend's house. Memory pulled up an old practice problem about Jesse losing the car keys. The reply explained how to look for lost car keys.
+
+In a way, it was the same problem I started with. Faced with something new, the model reached for the safest thing it knew: an old problem that looked similar.
+
+A bigger model might ignore a misleading memory. A memory that keeps general lessons instead of whole old problems might work better. I don't know yet. But if you add memory to a model, don't only check the average. Check the questions where it actually remembered something.
+
+The full paper is at [arnavgupta.net/papers/cogarch](https://www.arnavgupta.net/papers/cogarch).
+
+_Written with [Vox](https://www.vox-ai.chat/)._

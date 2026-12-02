@@ -1,0 +1,33 @@
+---
+title: Carrying Context Between Chats
+publishedAt: 2026-04-06
+tags:
+  - vox
+  - local ai
+  - open source
+  - launch
+---
+
+Every new chat started from zero.
+
+So I kept a note. What I was building, what I had already decided, what I had tried that didn't work. At the start of every chat, I pasted it in. When a chat got too long, I asked it to summarize itself and carried the summary into a new one.
+
+I was the memory.
+
+And the AI still couldn't see anything on my computer. My files were in Finder, my email was in Mail, my meetings were in Calendar. If I wanted help with any of it, I copied it over by hand.
+
+After a while, I was spending more time carrying context around than doing the work.
+
+So I built Vox.
+
+Vox lives on your Mac. You talk to it, and it works with what's already there: your files, your mail, your calendar, your screen. It indexes your files, so it already knows what you're working on. When a conversation gets long, it compresses it itself instead of making you start over. Bigger tasks go to background workers, so you can hand something off without explaining it twice.
+
+The best part is the voice. It's built on the voice pipeline we made for Duvi, the one that has to answer phone calls without awkward pauses. In Vox, the whole pipeline runs on your laptop, and it still keeps up with you.
+
+Because it can see all of that, it runs entirely on your Mac. The model runs through llama.cpp, and nothing leaves the machine. It's open source too, so you can read exactly what it does with your files.
+
+Tomorrow, April 7, I'm launching [Vox](https://www.vox-ai.chat/) on Product Hunt.
+
+If you try it, tell me the first time it makes you explain yourself twice.
+
+_Written with [Vox](https://www.vox-ai.chat/)._

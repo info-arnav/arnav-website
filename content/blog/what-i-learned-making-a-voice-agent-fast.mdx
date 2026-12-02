@@ -1,0 +1,43 @@
+---
+title: What I Learned Making a Voice Agent Fast
+publishedAt: 2026-09-09
+tags:
+  - duvi
+  - voice
+  - latency
+  - ai agents
+---
+
+"Hi, can you help me with an appointment?"
+
+"Hello?"
+
+The agent started answering. The caller started asking again. They kept talking over each other until the call ended.
+
+When I went back through that call, nothing had broken. Every part of the agent had worked. The answer was even right. It was just late.
+
+I have been building websites since ninth grade, and I work hard to make them feel instant. But a website always gives people something to look at while it loads. The layout shows up, the images fill in, a button reacts when you press it. Even a slow page looks like it's doing something.
+
+A phone call gives you nothing to look at. The caller only hears silence, and silence sounds like nobody is there.
+
+I had built the voice agent like a chatbot with a microphone. On my laptop it was perfect. I asked, it answered. I never noticed the pause, because I knew it was coming.
+
+The caller didn't.
+
+I started timing a single reply. First the agent has to decide you have stopped talking. Then it turns your voice into text, works out an answer, and turns that answer back into a voice. Each step waited for the one before it to finish.
+
+Later I read that people leave about a fifth of a second between turns in a conversation. We were not close.
+
+Then I went through more calls and found the second problem. People don't wait for their turn. They say "yeah, yeah" while you're talking, or cut in halfway to correct you. Our agent kept going. It never stopped to listen.
+
+So we changed how it worked. Every step now streams into the next one instead of waiting for it to finish. The agent starts speaking while the rest of the answer is still being written. When the caller talks over it, it stops and listens.
+
+That got us part of the way. The rest of the wait wasn't in our code at all. Every reply passed through other companies' services: one to hear the caller, one to think, one to speak. Each had its own delay, and no amount of better code on our side could make them faster.
+
+So we moved the models we leaned on most onto our own machines, where the wait was ours to fix.
+
+Our best case went from about 640 ms to about 320 ms.
+
+Now when someone asks for an appointment, the answer starts before they think to say hello.
+
+_Written with [Vox](https://www.vox-ai.chat/)._

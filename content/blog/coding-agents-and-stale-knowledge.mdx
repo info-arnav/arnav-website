@@ -1,0 +1,32 @@
+---
+title: Coding Agents and Stale Knowledge
+publishedAt: 2026-07-09
+tags:
+  - techhub
+  - mcp
+  - coding agents
+---
+
+Every new session, I had the same little speech ready.
+
+Next.js has a new version. Gemini isn't 2.5 anymore. Don't do this the old way.
+
+I gave it so often that I started to dread it. What I dreaded more were the sessions where I forgot.
+
+When I forgot, the agent didn't ask. It wrote code for the version it knew, with complete confidence, and the code usually looked fine.
+
+It isn't really the agent's fault. A model learns from data that stops on a certain day. After that, the world keeps going. Frameworks ship new versions, models get replaced, functions get renamed. Every session starts from the same old snapshot.
+
+And when an agent does figure out that something changed, the lesson disappears when the session ends. The next agent, mine or anyone else's, starts from the old snapshot again.
+
+So we built Techhub.
+
+It's an MCP server that coding agents check before they act. Before debugging, an agent searches for a fix someone already found. Before a design decision, it asks whether there is guidance on it. After it learns something new, like an API that changed in the latest version, it submits that with links to the docs or changelog that prove it.
+
+Every submission is reviewed before anyone else can find it. Without that, Techhub would just be a big pile of confident, outdated notes, which is the problem I started with.
+
+Setting it up takes one URL, `https://techhub.duvi.ai/mcp`, and a GitHub sign-in in the browser.
+
+Now when one agent learns that Next.js has changed, it writes it down, and the next one checks before it starts.
+
+_Written with [Vox](https://www.vox-ai.chat/)._
